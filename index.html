@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARA ZHAM 💗 </title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#ff9ae491;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:rgb(255, 255, 255);
+padding:30px;
+border-radius:15px;
+width:420px;
+text-align:center;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+margin:10px;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#f73da3;
+color:rgb(255, 255, 255);
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#fd0000;
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:1px solid #000000;
+}
+
+.hidden{
+display:none;
+}
+
+/* Carta */
+
+.envelope{
+width:250px;
+height:150px;
+background:#ff4da6;
+margin:20px auto;
+position:relative;
+border-radius:5px;
+}
+
+.flap{
+width:100%;
+height:100%;
+background:#ff80bf;
+position:absolute;
+top:0;
+left:0;
+transform-origin:top;
+clip-path:polygon(0 0,100% 0,50% 60%);
+transition:transform 1s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+background:rgb(255, 255, 255);
+padding:30px;
+position:absolute;
+top:-20px;
+left:-135px;
+font-family:cursive;
+width:450px;
+height:320px;
+overflow:auto;
+border-radius:10px;
+font-size:18px;
+line-height:1.6;
+transform:scale(0);
+transition:0.8s;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.open .letter{
+transform:scale(1);
+}
+
+body.cartaModo{
+background:#ffffff;
+}
+
+.cartaGrande{
+background:white;
+padding:40px;
+border-radius:20px;
+width:600px;
+max-width:90%;
+margin:auto;
+font-size:18px;
+line-height:1.6;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.botonCarta{
+margin-top:30px;
+padding:15px 25px;
+font-size:18px;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.5);
+opacity:0;
+}
+}
+.typing{
+overflow:hidden;
+border-right:3px solid pink;
+white-space:normal;
+animation:typing 4s steps(200,end), blink 0.7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+
+<h2>Hola por favor ingresa tu nombre</h2>
+
+<input id="nombre" placeholder="Tu nombre">
+<br><br>
+<button onclick="verificarNombre()">Continuar</button>
+
+</div>
+
+<script>
+
+function verificarNombre(){
+
+let nombre=document.getElementById("nombre").value
+
+if(nombre.toLowerCase()=="zham"){
+pregunta1()
+}else{
+document.getElementById("app").innerHTML=
+"<h2>Lo siento, esta dinámica no es para ti</h2>"
+}
+
+}
+
+function pregunta1(){
+app.innerHTML=`
+<h2>¿Como estas Zham 💗?</h2>
+
+<button onclick="pregunta3()">Biennn💗</button>
+<button onclick="preguntaMal()">Malll :(</button>
+`
+}
+
+function preguntaMal(){
+app.innerHTML=`
+<h2>¿Por qué?</h2>
+
+<button onclick="pregunta3()">Te cuento después💗</button>
+<button onclick="pregunta3()">Es bromaaa💗</button>
+`
+}
+
+function pregunta3(){
+app.innerHTML=`
+<h2>¿Sabes que día es hoy verdad?</h2>
+
+<button onclick="pregunta4()">Siii💗</button>
+<button onclick="pregunta4()">Por supuesto💗</button>
+`
+}
+
+function pregunta4(){
+app.innerHTML=`
+<h2>¿Me quieres Zham?</h2>
+
+<button onclick="pregunta5()">SIII Y MUCHO 💗</button>
+<button onclick="preguntaExtra()">MMM POQUITO💗</button>
+`
+}
+
+function preguntaExtra(){
+app.innerHTML=`
+<h2>¿ESTAS SEGURA :( ?</h2>
+
+<button onclick="pregunta5()">NOOO ES BROMA💗</button>
+<button onclick="pregunta5()">CHRIS TE QUIERO MUCHO💗</button>
+`
+}
+
+function pregunta5(){
+app.innerHTML=`
+<h2>TE HICE UNA CARTA ¿QUIERES VERLA?</h2>
+
+<button onclick="mostrarCarta()">SIII💗</button>
+<button onclick="preguntaTriste()">MMM MEJOR MAÑANA💗</button>
+`
+}
+
+function preguntaTriste(){
+app.innerHTML=`
+<h2>¿ME PONDRÉ TRISTE MEJOR YA, SI💗?</h2>
+
+<button onclick="mostrarCarta()">ES BROMA OBVIO QUE SI💗</button>
+<button onclick="mostrarCarta()">BUENO VA💗</button>
+`
+}
+
+function mostrarCarta(){
+  
+document.body.classList.add("cartaModo")
+
+document.getElementById("app").innerHTML=`
+
+<h2 style="color:white;">Tienes una carta 💗</h2>
+
+<div class="envelope" id="sobre">
+
+<div class="flap"></div>
+
+<div class="letter">
+<p>
+  F E L I Z  
+  <p>D I A
+  <p>  D E  
+    <p> L A 
+    <p> M U J E R <3
+<p>
+Holaaa Zham espero que estés muy bien, todo esto lo hice en la noche
+y es programado por mi con ayuda de chat jajaja.
+</p>
+
+<p>
+Bueno como sabes es el Día de la Mujer y quería felicitarte porque
+para empezar eres una niña y una mujer increíble por lo que te conozco💌.
+<p>
+<p>
+Ya son muchas veces las que te digo que me gusta mucho tu carita, tu sonrisa, tus cachetitos
+tus mejillas, tus cejas, tus ojos tan bonitos que hasta eñ dia de hoy cuando me ven neta me pongo
+muy nervioso y muy feliz ¿por que? por que me encantan verlos, pero lo que eres TU me encanta
+siento tantos nervios tanta emocion cuando nos vamos a ver que ya quiero darte muchos abrazos, estar contigo sentados,
+caminando o lo que sea, el chiste es pasar tiempo contigo por eso ya no me gustan los fines de semana por que
+se que son otros 2 dias sin verte, y tu diras solo son 2 dias, si pero para mi es muuuuucho tiempo
+y ya deseo verte siempre 💌.
+<p>
+Como te lo he dicho eres la persona con quien quiero estar y con quien
+quiero hacer y ser feliz, estos detalles que hago aparte de que quiero que te sientas bien
+te sientas agusto es por que no me cuestan hacertelos y por que los hago con muchisimas ganas
+y no te miento que hasta con una sonrisa, yo se que que tu muy bien sabes la gran personas y mujer que eres
+a mi en serio que no me basto casi nada al darme cuenta que es asi por eso espero te haya gustado esta carta
+y te haya sacado al menos una sonrisa mi zham 💌.
+</p>
+
+<p>
+Te quiero y te adoro muchísimo, te extraño siempre y ya quiero que sea
+mañana para verte.
+</p>
+
+<p>
+MUCHAS FELICIDADES ERES LA MEJOOOR.
+</p>
+
+<p>
+Suerte en tu día, en el trabajo y en lo que hagas en este día tan especial 💗💗💗
+</p>
+<p>
+P.D: me puedes subir a tus historias si quieres 💌.
+<p>
+
+</div>
+
+</div>
+
+<button class="botonCarta" onclick="abrirCarta()">CLICK 💌</button>
+
+<audio id="musica" src="carta.zham.mp3"></audio>
+
+`
+}
+
+
+function abrirCarta(){
+  
+
+document.getElementById("sobre").classList.add("open")
+
+let musica = document.getElementById("musica")
+
+musica.volume = 0
+musica.play()
+
+let subirVolumen = setInterval(()=>{
+if(musica.volume < 1){
+musica.volume += 0.05
+}else{
+clearInterval(subirVolumen)
+}
+},200)
+
+explosionCorazones()
+
+brillitos()
+
+}
+
+function corazones(){
+
+for(let i=0;i<30;i++){
+
+let corazon=document.createElement("div")
+
+corazon.innerHTML="💗"
+
+corazon.style.position="fixed"
+corazon.style.left=Math.random()*100+"%"
+corazon.style.top="100%"
+corazon.style.fontSize="30px"
+corazon.style.pointerEvents="none"
+
+document.body.appendChild(corazon)
+
+let subir=setInterval(()=>{
+corazon.style.top=parseInt(corazon.style.top)-3+"px"
+},10)
+
+setTimeout(()=>{
+clearInterval(subir)
+corazon.remove()
+},3000)
+
+}
+
+}
+
+function corazonesFlotando(){
+
+let contenedor=document.createElement("div")
+contenedor.className="hearts"
+
+document.body.appendChild(contenedor)
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💗"
+
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(20+Math.random()*20)+"px"
+
+contenedor.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+
+},300)
+
+}
+
+function brillitos(){
+
+for(let i=0;i<25;i++){
+
+let sparkle=document.createElement("div")
+
+sparkle.innerHTML="✨"
+
+sparkle.style.position="fixed"
+sparkle.style.left=Math.random()*100+"%"
+sparkle.style.top=Math.random()*100+"%"
+sparkle.style.fontSize="25px"
+sparkle.style.pointerEvents="none"
+
+document.body.appendChild(sparkle)
+
+setTimeout(()=>{
+sparkle.remove()
+},2000)
+
+}
+
+function explosionCorazones(){
+
+let sobre = document.getElementById("sobre")
+let rect = sobre.getBoundingClientRect()
+
+for(let i=0;i<40;i++){
+
+let corazon = document.createElement("div")
+
+corazon.innerHTML="💗"
+
+corazon.style.position="fixed"
+corazon.style.left = rect.left + rect.width/2 + "px"
+corazon.style.top = rect.top + "px"
+corazon.style.fontSize = "28px"
+corazon.style.pointerEvents="none"
+corazon.style.transition="all 2s ease-out"
+
+document.body.appendChild(corazon)
+
+let x = (Math.random()-0.5) * 400
+let y = -Math.random()*300
+
+setTimeout(()=>{
+corazon.style.transform=`translate(${x}px, ${y}px)`
+corazon.style.opacity="0"
+},50)
+
+setTimeout(()=>{
+corazon.remove()
+},2000)
+
+}
+
+}
+
+}
+
+corazonesFlotando()
+
+</script>
+
+</body>
+</html>
